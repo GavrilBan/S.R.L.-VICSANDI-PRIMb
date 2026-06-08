@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICSANDI-PRIM — Torturi Artizanale</title>
+<meta name="description" content="S.R.L. VICSANDI-PRIM — Torturi personalizate și creații artizanale de lux din inima Moldovei.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c0: #0D0907;
+  --c1: #1A1108;
+  --c2: #2C1A0A;
+  --warm: #8B5E3C;
+  --gold: #C9962E;
+  --gold2: #E8B84B;
+  --cream: #F5ECD8;
+  --blush: #EDD5B8;
+  --rose: #D4A882;
+  --ivory: #FBF6EE;
+  --text: #F5ECD8;
+  --muted: rgba(245,236,216,0.5);
+  --border: rgba(201,150,46,0.2);
+  --border2: rgba(201,150,46,0.08);
+  --shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--c0);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* CURSOR */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,150,46,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: all 0.2s ease;
+}
+
+/* NOISE */
+body::after {
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9998;
+  opacity:0.6;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  transition: all 0.5s;
+}
+nav.scrolled {
+  background: rgba(13,9,7,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  text-decoration: none;
+  display: flex; flex-direction: column;
+}
+.nav-logo-top {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold2);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.nav-logo-bot {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--rose);
+  letter-spacing: 3px;
+}
+.nav-links {
+  display: flex; gap: 3rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,236,216,0.6);
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 300;
+}
+.nav-links a:hover { color: var(--gold2); }
+.nav-order {
+  padding: 0.6rem 1.8rem;
+  border: 1px solid var(--gold);
+  color: var(--gold2);
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-weight: 400;
+}
+.nav-order:hover { background: var(--gold); color: var(--c0); }
+.mob-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  flex-direction: column;
+  gap: 5px;
+}
+.mob-btn span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--cream);
+  transition: all 0.3s;
+}
+.mob-btn.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.mob-btn.open span:nth-child(2){opacity:0;}
+.mob-btn.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(13,9,7,0.98);
+  backdrop-filter: blur(20px);
+  padding: 2.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  z-index: 499;
+}
+.mob-menu.open { display: block; }
+.mob-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+.mob-menu a {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mob-menu a:hover { color: var(--gold2); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 4rem;
+  padding-top: 72px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 50%, rgba(44,26,10,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(139,94,60,0.15) 0%, transparent 50%),
+    var(--c1);
+  z-index: 0;
+}
+.hero-grid-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,150,46,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,150,46,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  z-index: 0;
+}
+.hero-left {
+  position: relative; z-index: 1;
+  padding: 4rem 0;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  font-size: 0.6rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+}
+h1.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--cream);
+  margin-bottom: 0.2em;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.35s forwards;
+}
+h1.hero-h1 em {
+  font-style: italic;
+  color: var(--gold2);
+  display: block;
+  font-size: 0.65em;
+  font-weight: 400;
+}
+.hero-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 1.8rem 0 2.5rem;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-actions {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.65s forwards;
+}
+.btn-primary {
+  padding: 1rem 2.5rem;
+  background: var(--gold);
+  color: var(--c0);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.35s;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gold2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+  z-index: 0;
+}
+.btn-primary:hover::after { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(201,150,46,0.3); }
+.btn-outline {
+  padding: 1rem 2.5rem;
+  border: 1px solid rgba(245,236,216,0.2);
+  color: var(--cream);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 300;
+  transition: all 0.35s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold2); transform: translateY(-3px); }
+
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  height: 100%;
+  padding: 4rem 0;
+  opacity: 0;
+  animation: fadeIn 1.2s 0.8s forwards;
+}
+.hero-visual {
+  width: 420px; height: 420px;
+  position: relative;
+}
+.hero-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: spinSlow 20s linear infinite;
+}
+.hero-ring::before {
+  content: '◆';
+  position: absolute;
+  top: -8px; left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+.hero-ring-2 {
+  position: absolute; inset: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  animation: spinSlow 30s linear infinite reverse;
+}
+.hero-ring-3 {
+  position: absolute; inset: 60px;
+  border-radius: 50%;
+  border: 1px dashed var(--border2);
+}
+.hero-cake-wrap {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-cake-emoji { font-size: 9rem; filter: drop-shadow(0 20px 60px rgba(201,150,46,0.3)); }
+.hero-float-card {
+  position: absolute;
+  background: rgba(26,17,8,0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  padding: 0.8rem 1.2rem;
+  white-space: nowrap;
+}
+.hero-float-card.fc1 { bottom: 60px; left: -30px; animation: floatY 4s ease-in-out infinite; }
+.hero-float-card.fc2 { top: 80px; right: -20px; animation: floatY 5s 1s ease-in-out infinite; }
+.fc-label { font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 300; margin-bottom: 0.2rem; }
+.fc-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); }
+
+.hero-stats {
+  position: absolute; bottom: 2.5rem; left: 4rem;
+  display: flex; gap: 3rem;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+.hs-item {}
+.hs-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold2);
+  line-height: 1;
+}
+.hs-lbl {
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 300;
+}
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; right: 4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 1s 1.3s forwards;
+}
+.hs-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+.hs-txt { font-size: 0.55rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes floatY {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-12px); }
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(1); transform-origin: top; }
+  50%  { transform: scaleY(0.3); transform-origin: top; }
+  51%  { transform: scaleY(0.3); transform-origin: bottom; }
+  100% { transform: scaleY(1); transform-origin: bottom; }
+}
+
+/* MARQUEE */
+.marquee-wrap {
+  overflow: hidden;
+  background: var(--gold);
+  padding: 0.8rem 0;
+  position: relative;
+  z-index: 1;
+}
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  animation: marqueeScroll 20s linear infinite;
+  white-space: nowrap;
+}
+.marquee-track span {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--c0);
+  font-weight: 500;
+}
+.marquee-dot { color: var(--c2); opacity: 0.4; }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* SECTION COMMONS */
+section.s { padding: 7rem 4rem; }
+.tag {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-size: 0.6rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); font-weight: 300; margin-bottom: 1rem;
+}
+.tag::before { content:''; width:20px; height:1px; background:var(--gold); }
+h2.sh {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--cream);
+}
+h2.sh em { font-style: italic; color: var(--gold2); }
+.sep {
+  width: 40px; height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  margin: 1.2rem 0;
+}
+.sdesc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+/* TORTURI */
+#torturi { background: var(--c1); }
+.torturi-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.5px;
+  background: var(--border);
+}
+.tc {
+  background: var(--c2);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.tc:hover { z-index: 2; }
+.tc-1 { grid-column: 1/6; grid-row: 1/2; }
+.tc-2 { grid-column: 6/9; grid-row: 1/2; }
+.tc-3 { grid-column: 9/13; grid-row: 1/2; }
+.tc-4 { grid-column: 1/4; grid-row: 2/3; }
+.tc-5 { grid-column: 4/9; grid-row: 2/3; }
+.tc-6 { grid-column: 9/13; grid-row: 2/3; }
+.tc-visual {
+  width: 100%; aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.tc-1 .tc-visual { font-size: 7rem; aspect-ratio: 16/9; }
+.tc-5 .tc-visual { font-size: 6rem; aspect-ratio: 16/9; }
+.tv-a { background: linear-gradient(145deg, #2C1A0A, #3D2410); }
+.tv-b { background: linear-gradient(145deg, #1A1420, #2A1E30); }
+.tv-c { background: linear-gradient(145deg, #0D1520, #152035); }
+.tv-d { background: linear-gradient(145deg, #201408, #302010); }
+.tv-e { background: linear-gradient(145deg, #1A1A10, #2A2818); }
+.tv-f { background: linear-gradient(145deg, #200F1A, #301525); }
+.tc-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+}
+.tc-tag {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--gold);
+  color: var(--c0);
+  font-size: 0.5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  font-weight: 500;
+}
+.tc-body { padding: 1.4rem 1.6rem; }
+.tc-cat {
+  font-size: 0.55rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+  margin-bottom: 0.35rem;
+}
+.tc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+.tc-1 .tc-name { font-size: 1.4rem; }
+.tc-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.tc-foot { display: flex; align-items: center; justify-content: space-between; }
+.tc-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold2);
+}
+.tc-arrow {
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.tc:hover .tc-arrow { background: var(--gold); color: var(--c0); border-color: var(--gold); }
+.tc:hover .tc-visual .tc-emoji { transform: scale(1.08); transition: transform 0.5s; }
+.tc-emoji { display: inline-block; transition: transform 0.5s; }
+
+/* PROCESS */
+#process {
+  background: var(--c0);
+  position: relative;
+  overflow: hidden;
+}
+.process-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(44,26,10,0.4) 0%, transparent 70%);
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 4rem;
+  position: relative; z-index: 1;
+}
+.proc-cell {
+  background: var(--c0);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+.proc-cell:hover { background: rgba(201,150,46,0.04); }
+.proc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(201,150,46,0.08);
+  line-height: 1;
+  margin-bottom: 1rem;
+  transition: color 0.4s;
+}
+.proc-cell:hover .proc-num { color: rgba(201,150,46,0.15); }
+.proc-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+.proc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+.proc-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* MENIU */
+#meniu { background: var(--c1); }
+.meniu-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem; align-items: start; }
+.meniu-sticky { position: sticky; top: 100px; }
+.meniu-promo-box {
+  background: linear-gradient(145deg, rgba(201,150,46,0.1), rgba(201,150,46,0.03));
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  position: relative;
+  margin-top: 3rem;
+}
+.mpb-corner {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.4;
+}
+.mpb-corner.tl { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+.mpb-corner.tr { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+.mpb-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 1px 1px; }
+.mpb-corner.br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+.mpb-emoji { font-size: 3.5rem; display: block; margin-bottom: 1.2rem; }
+.mpb-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.mpb-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.meniu-cats { display: flex; flex-direction: column; gap: 2.5rem; }
+.mcat-head {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.mcat-head span { font-size: 1rem; }
+.mcat-items {}
+.mrow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(201,150,46,0.06);
+  gap: 1rem;
+  transition: all 0.3s;
+}
+.mrow:hover { padding-left: 0.5rem; border-bottom-color: rgba(201,150,46,0.2); }
+.mrow:last-child { border-bottom: none; }
+.mrow-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--cream);
+}
+.mrow-dots { flex: 1; height: 1px; background: repeating-linear-gradient(to right, rgba(201,150,46,0.2) 0, rgba(201,150,46,0.2) 3px, transparent 3px, transparent 8px); }
+.mrow-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  color: var(--gold2);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* TESTIMONIALE */
+#testimoniale { background: var(--c0); }
+.test-top { text-align: center; margin-bottom: 4rem; }
+.test-top .tag { justify-content: center; }
+.test-top .tag::before { display: none; }
+.test-top .sep { margin: 1rem auto; }
+.tgrid2 {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1px;
+  background: var(--border);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.tt {
+  background: var(--c0);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+.tt:hover { background: rgba(26,17,8,0.8); }
+.tt::before {
+  content: '"';
+  position: absolute;
+  top: 1rem; left: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: 0.1;
+  line-height: 1;
+}
+.tt-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 1rem; margin-top: 0.5rem; }
+.tt-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--cream);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+.tt-who {
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+/* PROMOTII */
+#promotii {
+  background: linear-gradient(180deg, var(--c2) 0%, var(--c1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.promo-header { margin-bottom: 4rem; }
+.pgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: var(--border); }
+.pc {
+  background: var(--c1);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.pc:hover { background: rgba(201,150,46,0.05); }
+.pc::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.pc:hover::after { transform: scaleX(1); }
+.pc-badge {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  background: var(--gold);
+  color: var(--c0);
+  font-size: 0.5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  font-weight: 500;
+}
+.pc-emoji { font-size: 2.5rem; display: block; margin-bottom: 1.2rem; }
+.pc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+.pc-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.pc-price {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 0.3rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--gold2);
+  font-weight: 300;
+}
+
+/* CONTACT */
+#contact { background: var(--c0); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; }
+.ci-blocks { margin-top: 2.5rem; }
+.ci-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border2);
+}
+.ci-item:first-child { border-top: 1px solid var(--border2); }
+.ci-ico {
+  width: 44px; height: 44px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.ci-item:hover .ci-ico { border-color: var(--gold); background: rgba(201,150,46,0.05); }
+.ci-lbl {
+  font-size: 0.55rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+  margin-bottom: 0.3rem;
+}
+.ci-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+.ci-val a { color: var(--cream); text-decoration: none; transition: color 0.3s; }
+.ci-val a:hover { color: var(--gold2); }
+.prog-box {
+  background: rgba(201,150,46,0.04);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+  margin-top: 2rem;
+}
+.prog-title {
+  font-size: 0.58rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+.prog-r { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid var(--border2); }
+.prog-r:last-child { border: none; }
+.prog-day { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+.prog-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold2);
+  font-size: 0.95rem;
+}
+/* FORM */
+.cf { display: flex; flex-direction: column; gap: 1.2rem; }
+.fl {
+  font-size: 0.58rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.fi, .fs, .fta {
+  width: 100%;
+  background: rgba(201,150,46,0.03);
+  border: 1px solid var(--border);
+  padding: 0.9rem 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--cream);
+  outline: none;
+  transition: all 0.3s;
+  -webkit-appearance: none;
+}
+.fi::placeholder, .fta::placeholder { color: rgba(245,236,216,0.2); }
+.fi:focus, .fs:focus, .fta:focus {
+  border-color: var(--gold);
+  background: rgba(201,150,46,0.06);
+}
+.fs option { background: #1A1108; color: var(--cream); }
+.fta { min-height: 110px; resize: vertical; }
+.fcrow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fcap {
+  display: flex; align-items: center; gap: 0.8rem;
+  background: rgba(201,150,46,0.03);
+  border: 1px solid var(--border);
+  padding: 0.9rem 1rem;
+}
+.fcap input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
+.fcap label { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--muted); cursor: pointer; }
+.fcap .cap-r { margin-left: auto; font-size: 0.55rem; color: var(--muted); letter-spacing: 2px; }
+.fsub {
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--gold);
+  color: var(--c0);
+  border: none;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.fsub::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gold2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.fsub span { position: relative; z-index: 1; }
+.fsub:hover::after { transform: scaleX(1); }
+.fsub:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(201,150,46,0.25); }
+.success-box {
+  display: none;
+  text-align: center;
+  padding: 3rem;
+  background: rgba(201,150,46,0.05);
+  border: 1px solid var(--border);
+}
+.success-box .si { font-size: 3rem; display: block; margin-bottom: 1rem; }
+.success-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--cream);
+  line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+  background: var(--c2);
+  border-top: 1px solid var(--border);
+  padding: 5rem 4rem 2.5rem;
+}
+.ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+.ftl-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--gold2);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.ftl-sub {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.ftl-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 280px;
+}
+.fc4 h4 {
+  font-size: 0.55rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.fc4 ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.fc4 a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.fc4 a:hover { color: var(--gold2); }
+.ft-bot {
+  border-top: 1px solid var(--border2);
+  padding-top: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.ft-copy {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: rgba(245,236,216,0.2);
+  font-weight: 200;
+}
+.ft-socials { display: flex; gap: 0.7rem; }
+.soc {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.soc:hover { border-color: var(--gold); background: rgba(201,150,46,0.08); }
+
+/* BACK TOP */
+#topBtn {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 46px; height: 46px;
+  background: var(--gold);
+  color: var(--c0);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: all 0.3s;
+  z-index: 998;
+}
+#topBtn.vis { opacity: 1; pointer-events: auto; }
+#topBtn:hover { background: var(--gold2); transform: translateY(-3px); }
+
+/* REVEAL */
+.rv { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv.in { opacity:1; transform:translateY(0); }
+.rv2 { opacity:0; transform:translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.rv2.in { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width:1100px) {
+  #hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-right { display: none; }
+  .hero-stats { left: 50%; transform: translateX(-50%); }
+  .hero-actions { justify-content: center; }
+  .meniu-layout { grid-template-columns: 1fr; }
+  .meniu-sticky { position: static; }
+  section.s { padding: 5rem 2.5rem; }
+  nav { padding: 0 2.5rem; }
+  footer { padding: 4rem 2.5rem 2rem; }
+  .tgrid { grid-template-columns: 1fr 1fr; }
+  .tc-1,.tc-5 { grid-column: span 2; }
+  .tc-2,.tc-3,.tc-4,.tc-6 { grid-column: span 1; }
+  .tc-1 { grid-row: auto; } .tc-2 { grid-row: auto; } .tc-3 { grid-row: auto; }
+  .tc-4 { grid-row: auto; } .tc-5 { grid-row: auto; } .tc-6 { grid-row: auto; }
+}
+@media (max-width:900px) {
+  .nav-links, .nav-order { display: none; }
+  .mob-btn { display: flex; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .tgrid2 { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .pgrid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .ft-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .cursor,.cursor-ring { display: none; }
+}
+@media (max-width:600px) {
+  section.s { padding: 4rem 1.5rem; }
+  nav { padding: 0 1.5rem; }
+  .tgrid { grid-template-columns: 1fr; }
+  .tc-1,.tc-2,.tc-3,.tc-4,.tc-5,.tc-6 { grid-column: span 1; }
+  .process-grid { grid-template-columns: 1fr; }
+  .fcrow { grid-template-columns: 1fr; }
+  .ft-grid { grid-template-columns: 1fr; }
+  .ft-bot { flex-direction: column; text-align: center; }
+  .hero-stats { flex-wrap: wrap; justify-content: center; gap: 1.5rem; bottom: 2rem; }
+  footer { padding: 3rem 1.5rem 1.5rem; }
+}
+@media print { nav,#topBtn,.cursor,.cursor-ring { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo" aria-label="VICSANDI-PRIM">
+    <span class="nav-logo-top">VICSANDI-PRIM</span>
+    <span class="nav-logo-bot">Torturi Artizanale</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#torturi">Torturi</a></li>
+    <li><a href="#process">Proces</a></li>
+    <li><a href="#meniu">Meniu</a></li>
+    <li><a href="#promotii">Promoții</a></li>
+    <li><a href="#testimoniale">Recenzii</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-order">Comandă</a>
+  <button class="mob-btn" id="mobBtn" aria-label="Meniu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <ul>
+    <li><a href="#torturi"      onclick="closeMob()">Torturi</a></li>
+    <li><a href="#process"      onclick="closeMob()">Proces</a></li>
+    <li><a href="#meniu"        onclick="closeMob()">Meniu & Prețuri</a></li>
+    <li><a href="#promotii"     onclick="closeMob()">Promoții</a></li>
+    <li><a href="#testimoniale" onclick="closeMob()">Recenzii</a></li>
+    <li><a href="#contact"      onclick="closeMob()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero" aria-label="Pagina principală">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Artizanat fin din Moldova</div>
+    <h1 class="hero-h1">
+      Torturi<br>
+      ce Spun<br>
+      <em>Povestea Ta</em>
+    </h1>
+    <p class="hero-desc">Fiecare tort este o capodoperă creată manual, din ingrediente naturale, pentru momentele ce merită amintite eternitate.</p>
+    <div class="hero-actions">
+      <a href="#torturi" class="btn-primary"><span>Descoperă Colecția</span></a>
+      <a href="#contact" class="btn-outline">Comandă Personalizat</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-ring"></div>
+      <div class="hero-ring-2"></div>
+      <div class="hero-ring-3"></div>
+      <div class="hero-cake-wrap">
+        <span class="hero-cake-emoji">🎂</span>
+      </div>
+      <div class="hero-float-card fc1">
+        <div class="fc-label">Disponibil acum</div>
+        <div class="fc-val">Tort de Nuntă</div>
+      </div>
+      <div class="hero-float-card fc2">
+        <div class="fc-label">Bestseller</div>
+        <div class="fc-val">Ganache Negru</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hs-item"><div class="hs-num" data-count="5">0</div><div class="hs-lbl">Ani Experiență</div></div>
+    <div class="hs-item"><div class="hs-num" data-count="500">0</div><div class="hs-lbl">Clienți Fericiți</div></div>
+    <div class="hs-item"><div class="hs-num" data-count="50">0</div><div class="hs-lbl">Rețete Unice</div></div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hs-line"></div>
+    <span class="hs-txt">Derulează</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Torturi Artizanale</span><span class="marquee-dot">◆</span>
+    <span>Nuntă & Botez</span><span class="marquee-dot">◆</span>
+    <span>Ciocolată Belgiană</span><span class="marquee-dot">◆</span>
+    <span>Design Personalizat</span><span class="marquee-dot">◆</span>
+    <span>Ingrediente Naturale</span><span class="marquee-dot">◆</span>
+    <span>100% Artizanal</span><span class="marquee-dot">◆</span>
+    <span>Moldova</span><span class="marquee-dot">◆</span>
+    <span>Torturi Artizanale</span><span class="marquee-dot">◆</span>
+    <span>Nuntă & Botez</span><span class="marquee-dot">◆</span>
+    <span>Ciocolată Belgiană</span><span class="marquee-dot">◆</span>
+    <span>Design Personalizat</span><span class="marquee-dot">◆</span>
+    <span>Ingrediente Naturale</span><span class="marquee-dot">◆</span>
+    <span>100% Artizanal</span><span class="marquee-dot">◆</span>
+    <span>Moldova</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- TORTURI -->
+<section id="torturi" class="s" aria-label="Colecție torturi">
+  <div class="torturi-top">
+    <div>
+      <div class="tag rv">Colecția noastră</div>
+      <h2 class="sh rv">Torturi <em>Artizanale</em></h2>
+      <div class="sep rv"></div>
+    </div>
+    <p class="sdesc rv">Fiecare creație este unică — concepută special, executată cu precizie.</p>
+  </div>
+  <div class="tgrid rv">
+
+    <article class="tc tc-1">
+      <div class="tort-visual tv-a tc-visual">
+        <span class="tc-emoji">🎂</span>
+        <div class="tc-overlay"></div>
+        <span class="tc-tag">Bestseller</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-cat">Nuntă & Evenimente Mari</div>
+        <h3 class="tc-name">Tort de Nuntă cu Etaje</h3>
+        <p class="tc-desc">Arhitectură dulce în mai multe niveluri, cu flori de zahăr lucrate manual și elemente aurii comestibile. Simbol al eleganței pentru ziua cea mai importantă.</p>
+        <div class="tc-foot"><span class="tc-price">De la 600 lei</span><a href="#contact" class="tc-arrow" aria-label="Comandă">→</a></div>
+      </div>
+    </article>
+
+    <article class="tc tc-2">
+      <div class="tv-b tc-visual"><span class="tc-emoji">🌸</span><div class="tc-overlay"></div></div>
+      <div class="tc-body">
+        <div class="tc-cat">Design Floral</div>
+        <h3 class="tc-name">Flori de Zahăr</h3>
+        <p class="tc-desc">Trandafiri și bujori din pastă de zahăr, cremă vanilie bourbon.</p>
+        <div class="tc-foot"><span class="tc-price">De la 400 lei</span><a href="#contact" class="tc-arrow">→</a></div>
+      </div>
+    </article>
+
+    <article class="tc tc-3">
+      <div class="tv-c tc-visual"><span class="tc-emoji">🎨</span><div class="tc-overlay"></div></div>
+      <div class="tc-body">
+        <div class="tc-cat">Artă Modernă</div>
+        <h3 class="tc-name">Tort Acuarelă</h3>
+        <p class="tc-desc">Tehnica watercolor pe fondant alb — fiecare tort o pânză unică.</p>
+        <div class="tc-foot"><span class="tc-price">De la 350 lei</span><a href="#contact" class="tc-arrow">→</a></div>
+      </div>
+    </article>
+
+    <article class="tc tc-4">
+      <div class="tv-d tc-visual"><span class="tc-emoji">🍓</span><div class="tc-overlay"></div></div>
+      <div class="tc-body">
+        <div class="tc-cat">Sezon</div>
+        <h3 class="tc-name">Red Velvet</h3>
+        <p class="tc-desc">Blat catifeat, cremă mascarpone, fructe de pădure proaspete.</p>
+        <div class="tc-foot"><span class="tc-price">De la 200 lei</span><a href="#contact" class="tc-arrow">→</a></div>
+      </div>
+    </article>
+
+    <article class="tc tc-5">
+      <div class="tv-e tc-visual">
+        <span class="tc-emoji">🍫</span>
+        <div class="tc-overlay"></div>
+        <span class="tc-tag">Nou</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-cat">Ciocolată Belgiană</div>
+        <h3 class="tc-name">Ganache Negru 70%</h3>
+        <p class="tc-desc">Ciocolată belgiană 70% cacao, glazură oglindă, mousse de cafea arabica — rafinament pur.</p>
+        <div class="tc-foot"><span class="tc-price">De la 250 lei</span><a href="#contact" class="tc-arrow">→</a></div>
+      </div>
+    </article>
+
+    <article class="tc tc-6">
+      <div class="tv-f tc-visual"><span class="tc-emoji">👶</span><div class="tc-overlay"></div></div>
+      <div class="tc-body">
+        <div class="tc-cat">Botez</div>
+        <h3 class="tc-name">Tort Botez Pastelat</h3>
+        <p class="tc-desc">Culori delicate, figurine din zahăr, mesaj personalizat.</p>
+        <div class="tc-foot"><span class="tc-price">De la 280 lei</span><a href="#contact" class="tc-arrow">→</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="s" aria-label="Procesul nostru">
+  <div class="process-bg"></div>
+  <div class="rv">
+    <div class="tag">Cum lucrăm</div>
+    <h2 class="sh">Procesul <em>Nostru</em></h2>
+    <div class="sep"></div>
+  </div>
+  <div class="process-grid rv">
+    <div class="proc-cell">
+      <div class="proc-num">01</div>
+      <span class="proc-icon">💬</span>
+      <div class="proc-title">Consultație</div>
+      <p class="proc-desc">Discutăm viziunea ta, tema, culorile și detaliile evenimentului. Consultația este gratuită.</p>
+    </div>
+    <div class="proc-cell">
+      <div class="proc-num">02</div>
+      <span class="proc-icon">✏️</span>
+      <div class="proc-title">Design</div>
+      <p class="proc-desc">Creăm un concept personalizat bazat pe preferințele tale. Fiecare tort este planificat cu precizie.</p>
+    </div>
+    <div class="proc-cell">
+      <div class="proc-num">03</div>
+      <span class="proc-icon">👩‍🍳</span>
+      <div class="proc-title">Creație</div>
+      <p class="proc-desc">Maestrii noștri pregătesc totul manual, din ingrediente naturale proaspete, fără conservanți.</p>
+    </div>
+    <div class="proc-cell">
+      <div class="proc-num">04</div>
+      <span class="proc-icon">🎁</span>
+      <div class="proc-title">Livrare</div>
+      <p class="proc-desc">Tortul ajunge la tine în ambalaj premium, la timp pentru momentul tău special.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENIU -->
+<section id="meniu" class="s" aria-label="Meniu și prețuri">
+  <div class="meniu-layout">
+    <div class="meniu-sticky rv">
+      <div class="tag">Prețuri</div>
+      <h2 class="sh">Meniu <em>& Prețuri</em></h2>
+      <div class="sep"></div>
+      <p class="sdesc">Prețuri transparente pentru fiecare ocazie. Comandă personalizată disponibilă.</p>
+      <div class="meniu-promo-box">
+        <div class="mpb-corner tl"></div>
+        <div class="mpb-corner tr"></div>
+        <div class="mpb-corner bl"></div>
+        <div class="mpb-corner br"></div>
+        <span class="mpb-emoji">🎂</span>
+        <div class="mpb-title">Comandă Personalizată</div>
+        <p class="mpb-desc">Tortul tău, după viziunea ta. Consultație gratuită pentru orice comandă specială.</p>
+        <a href="#contact" class="btn-primary" style="display:block;text-align:center;"><span>Contactează-ne</span></a>
+      </div>
+    </div>
+    <div class="meniu-cats rv">
+
+      <div>
+        <div class="mcat-head"><span>🎂</span> Torturi de Ocazie</div>
+        <div class="mcat-items">
+          <div class="mrow"><span class="mrow-name">Tort Frișcă cu Fructe</span><div class="mrow-dots"></div><span class="mrow-price">de la 180 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Tort Ciocolată Belgiană</span><div class="mrow-dots"></div><span class="mrow-price">de la 220 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Tort Red Velvet</span><div class="mrow-dots"></div><span class="mrow-price">de la 200 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Tort Personalizat</span><div class="mrow-dots"></div><span class="mrow-price">de la 300 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Tort de Nuntă cu Etaje</span><div class="mrow-dots"></div><span class="mrow-price">de la 600 lei</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mcat-head"><span>🧁</span> Prăjituri Artizanale</div>
+        <div class="mcat-items">
+          <div class="mrow"><span class="mrow-name">Ecler cu Vanilie</span><div class="mrow-dots"></div><span class="mrow-price">18 lei / buc</span></div>
+          <div class="mrow"><span class="mrow-name">Choux au Craquelin</span><div class="mrow-dots"></div><span class="mrow-price">22 lei / buc</span></div>
+          <div class="mrow"><span class="mrow-name">Prăjitura Amandine</span><div class="mrow-dots"></div><span class="mrow-price">15 lei / buc</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mcat-head"><span>🍫</span> Bomboane & Trufe</div>
+        <div class="mcat-items">
+          <div class="mrow"><span class="mrow-name">Cutie Trufe Belgiene (12 buc)</span><div class="mrow-dots"></div><span class="mrow-price">85 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Praline Asortate</span><div class="mrow-dots"></div><span class="mrow-price">65 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Bomboane Artizanale</span><div class="mrow-dots"></div><span class="mrow-price">45 lei</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mcat-head"><span>🍬</span> Dulciuri Tradiționale</div>
+        <div class="mcat-items">
+          <div class="mrow"><span class="mrow-name">Cozonac Tradițional</span><div class="mrow-dots"></div><span class="mrow-price">55 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Baclava cu Nuci</span><div class="mrow-dots"></div><span class="mrow-price">12 lei / buc</span></div>
+          <div class="mrow"><span class="mrow-name">Rahat Turcesc</span><div class="mrow-dots"></div><span class="mrow-price">35 lei</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mcat-head"><span>🎁</span> Cadouri & Coșuri</div>
+        <div class="mcat-items">
+          <div class="mrow"><span class="mrow-name">Cutie Cadou Mică</span><div class="mrow-dots"></div><span class="mrow-price">90 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Cutie Cadou Mare</span><div class="mrow-dots"></div><span class="mrow-price">180 lei</span></div>
+          <div class="mrow"><span class="mrow-name">Coș Cadou Deluxe</span><div class="mrow-dots"></div><span class="mrow-price">350 lei</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTII -->
+<section id="promotii" class="s" aria-label="Promoții">
+  <div class="promo-header rv">
+    <div class="tag">Oferte Limitate</div>
+    <h2 class="sh">Promoții <em>& Oferte</em></h2>
+    <div class="sep"></div>
+  </div>
+  <div class="pgrid rv">
+    <div class="pc">
+      <span class="pc-badge">Nou</span>
+      <span class="pc-emoji">🎂</span>
+      <h3 class="pc-title">Tort Aniversar Surpriză</h3>
+      <p class="pc-desc">Comandați un tort pentru ziua de naștere și primiți gratuit 6 prăjituri artizanale la alegere.</p>
+      <span class="pc-price">Ofertă Specială</span>
+    </div>
+    <div class="pc">
+      <span class="pc-emoji">🍫</span>
+      <h3 class="pc-title">Pachet Dulce Weekend</h3>
+      <p class="pc-desc">În fiecare weekend — cutie de bomboane artizanale la prețul redus de 45 lei în loc de 65 lei.</p>
+      <span class="pc-price">45 lei / cutie</span>
+    </div>
+    <div class="pc">
+      <span class="pc-badge">Sezon</span>
+      <span class="pc-emoji">🎁</span>
+      <h3 class="pc-title">Coș Cadou de Sezon</h3>
+      <p class="pc-desc">Coș tematic cu prăjituri, dulciuri și bomboane artizanale — ambalaj premium inclus.</p>
+      <span class="pc-price">de la 200 lei</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALE -->
+<section id="testimoniale" class="s" aria-label="Recenzii clienți">
+  <div class="test-top rv">
+    <div class="tag">Recenzii</div>
+    <h2 class="sh">Ce Spun <em>Clienții</em></h2>
+    <div class="sep"></div>
+  </div>
+  <div class="tgrid2 rv">
+    <div class="tt">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">Tortul de nuntă a depășit orice așteptare. Toți invitații au rămas impresionați de eleganța și gustul desăvârșit. O capodoperă dulce!</p>
+      <div class="tt-who">— Andreea M. · Nuntă 2024</div>
+    </div>
+    <div class="tt">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">Am comandat un tort personalizat pentru fiica mea și a fost o adevărată operă de artă. Gustul și designul — perfecte în fiecare detaliu.</p>
+      <div class="tt-who">— Ion P. · Aniversare 2025</div>
+    </div>
+    <div class="tt">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">Seriozitate, creativitate și un gust extraordinar. Tortul de botez a fost superb — exact cum îl visasem. Recomand cu toată căldura!</p>
+      <div class="tt-who">— Diana T. · Botez 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="s" aria-label="Contact">
+  <div class="contact-grid">
+    <div class="rv">
+      <div class="tag">Ajungeți la noi</div>
+      <h2 class="sh">Contact <em>& Comandă</em></h2>
+      <div class="sep"></div>
+      <p class="sdesc">Fiecare comandă este personalizată cu grijă. Contactați-ne pentru a discuta tortul visurilor dvs.</p>
+      <div class="ci-blocks">
+        <div class="ci-item">
+          <div class="ci-ico">📍</div>
+          <div><div class="ci-lbl">Adresă</div><div class="ci-val">str. Kamarov 18</div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico">📞</div>
+          <div><div class="ci-lbl">Telefon</div><div class="ci-val"><a href="tel:+37367554400">+373 67554400</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico">✉️</div>
+          <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:chiperivictor080@gmail.com">chiperivictor080@gmail.com</a></div></div>
+        </div>
+      </div>
+      <div class="prog-box">
+        <div class="prog-title">Program de Lucru</div>
+        <div class="prog-r"><span class="prog-day">Luni – Vineri</span><span class="prog-time">09:00 – 19:00</span></div>
+        <div class="prog-r"><span class="prog-day">Sâmbătă</span><span class="prog-time">09:00 – 15:00</span></div>
+        <div class="prog-r"><span class="prog-day">Duminică</span><span class="prog-time" style="color:var(--muted)">Închis</span></div>
+      </div>
+    </div>
+    <div class="rv">
+      <form class="cf" id="cForm" novalidate aria-label="Formular comandă">
+        <div class="fcrow">
+          <div><label class="fl" for="fn">Nume</label><input class="fi" id="fn" type="text" placeholder="Numele dvs." autocomplete="name" required></div>
+          <div><label class="fl" for="ft">Telefon</label><input class="fi" id="ft" type="tel" placeholder="+373 XXX-XXX-XX" autocomplete="tel" required></div>
+        </div>
+        <div><label class="fl" for="fe">Email</label><input class="fi" id="fe" type="email" placeholder="email@exemplu.com" autocomplete="email" required></div>
+        <div>
+          <label class="fl" for="ftype">Tipul tortului</label>
+          <select class="fs" id="ftype" required>
+            <option value="">Selectați tipul</option>
+            <option>Tort de Nuntă</option>
+            <option>Tort Aniversar</option>
+            <option>Tort de Botez</option>
+            <option>Tort Personalizat</option>
+            <option>Prăjituri & Dulciuri</option>
+            <option>Coș / Cutie Cadou</option>
+            <option>Altele</option>
+          </select>
+        </div>
+        <div><label class="fl" for="fdate">Data evenimentului</label><input class="fi" id="fdate" type="date"></div>
+        <div><label class="fl" for="fmsg">Viziunea ta & Detalii</label><textarea class="fta" id="fmsg" placeholder="Tema, culori, număr porții, cerințe speciale..."></textarea></div>
+        <div class="fcap" role="group">
+          <input type="checkbox" id="fcap" name="captcha">
+          <label for="fcap">Nu sunt robot</label>
+          <div class="cap-r">Anti-spam</div>
+        </div>
+        <button type="button" class="fsub" onclick="sendForm()"><span>Trimite Comanda ◆</span></button>
+      </form>
+      <div class="success-box" id="succBox" role="alert" aria-live="polite">
+        <span class="si">🎂</span>
+        <p>Mulțumim pentru comandă!<br>Vă vom contacta în cel mai scurt timp pentru a discuta detaliile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <span class="ftl-name">S.R.L. VICSANDI-PRIM</span>
+      <span class="ftl-sub">Torturi Artizanale de Lux</span>
+      <p class="ftl-desc">Arta cofetăriei din inima Moldovei. Torturi personalizate pentru momente de neuitat.</p>
+    </div>
+    <div class="fc4">
+      <h4>Navigare</h4>
+      <ul>
+        <li><a href="#hero">Acasă</a></li>
+        <li><a href="#torturi">Torturi</a></li>
+        <li><a href="#meniu">Meniu & Prețuri</a></li>
+        <li><a href="#promotii">Promoții</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fc4">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+37367554400">+373 67554400</a></li>
+        <li><a href="mailto:chiperivictor080@gmail.com">chiperivictor080@gmail.com</a></li>
+        <li><a>str. Kamarov 18</a></li>
+        <li><a>Luni–Vineri: 09:00–19:00</a></li>
+        <li><a>Sâmbătă: 09:00–15:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span class="ft-copy">© 2025 S.R.L. VICSANDI-PRIM · Toate drepturile rezervate</span>
+    <div class="ft-socials">
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="soc" aria-label="Facebook">📘</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="soc" aria-label="Instagram">📷</a>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Sus">↑</button>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('curRing');
+let rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  rx += (e.clientX - rx) * 0.12;
+  ry += (e.clientY - ry) * 0.12;
+  curRing.style.left = rx + 'px';
+  curRing.style.top = ry + 'px';
+});
+// Smoother ring follow
+function animCursor() {
+  rx += (parseFloat(cur.style.left||0) - rx) * 0.12;
+  ry += (parseFloat(cur.style.top||0) - ry) * 0.12;
+  curRing.style.left = rx + 'px';
+  curRing.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button,.tc,.tt,.pc,.proc-cell').forEach(el => {
+  el.addEventListener('mouseenter', () => { curRing.style.transform = 'translate(-50%,-50%) scale(1.8)'; curRing.style.borderColor = 'rgba(201,150,46,0.8)'; });
+  el.addEventListener('mouseleave', () => { curRing.style.transform = 'translate(-50%,-50%) scale(1)'; curRing.style.borderColor = 'rgba(201,150,46,0.5)'; });
+});
+
+// Nav scroll
+const nav = document.getElementById('mainNav');
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  topBtn.classList.toggle('vis', window.scrollY > 500);
+});
+
+// Mobile menu
+const mobBtn = document.getElementById('mobBtn');
+const mobMenu = document.getElementById('mobMenu');
+mobBtn.addEventListener('click', function() {
+  const o = this.classList.toggle('open');
+  mobMenu.classList.toggle('open', o);
+  this.setAttribute('aria-expanded', String(o));
+});
+function closeMob() {
+  mobBtn.classList.remove('open');
+  mobMenu.classList.remove('open');
+  mobBtn.setAttribute('aria-expanded','false');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv,.rv2').forEach(el => obs.observe(el));
+
+// Counter animation
+function animCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.count === '5' ? '+' : el.dataset.count === '500' ? '+' : '+';
+    let cur = 0;
+    const step = Math.ceil(target / 50);
+    const iv = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur + suffix;
+      if (cur >= target) clearInterval(iv);
+    }, 35);
+  });
+}
+const cObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animCounters(); cObs.disconnect(); }
+}, { threshold: 0.5 });
+const heroSec = document.querySelector('#hero');
+if (heroSec) cObs.observe(heroSec);
+
+// Date field min
+const dateInput = document.getElementById('fdate');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+}
+
+// Form submit
+function sendForm() {
+  if (!document.getElementById('fcap').checked) {
+    alert('Bifați "Nu sunt robot" înainte de a trimite comanda.');
+    return;
+  }
+  const n = document.getElementById('fn').value.trim();
+  const e = document.getElementById('fe').value.trim();
+  const t = document.getElementById('ft').value.trim();
+  if (!n || !e || !t) {
+    alert('Completați câmpurile obligatorii: Nume, Email și Telefon.');
+    return;
+  }
+  document.getElementById('cForm').style.display = 'none';
+  document.getElementById('succBox').style.display = 'block';
+}
+
+// Smooth stagger for grid items
+document.querySelectorAll('.tgrid .tc, .process-grid .proc-cell, .tgrid2 .tt, .pgrid .pc').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.07) + 's';
+});
+</script>
+</body>
+</html>
